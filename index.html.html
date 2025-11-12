@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase 11 nov</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #1e90ff; 
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #ffffff;
+    }
+    .hero h1 {
+      font-size: 36px;
+      color: #333333;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #555555;
+    }
+    .hero button {
+      background-color: #28a745; /* Verde */
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .hero button:hover {
+      background-color: #218838; /* Verde más oscuro */
+    }
+
+    .cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px 10px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #ffffff;
+      width: 280px;
+      border-radius: 10px;
+      box-shadow: 0px 3px 8px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      color: #333333;
+      margin: 0;
+    }
+
+    .card-text {
+      font-size: 16px;
+      color: #666666;
+    }
+
+    .card button {
+      width: 100%;
+      background-color: #ff5722; 
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      padding: 12px 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .card button:hover {
+      background-color: #e64a19; 
+    }
+
+    footer {
+      background: #222222; 
+      color: #ffffff;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>Clase CSS y Cypress</h2>
+  </header>
+
+  <section class="hero">
+    <h1>Bienvenido</h1>
+    <p>
+      En esta página vamos a poner en práctica la obtención de propiedades CSS
+    </p>
+    <button id="btn-hero">Ver más</button>
+  </section>
+
+  <section class="cards-container">
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2025/11/06/19/16/beach-9941440_1280.jpg" />
+      <div class="card-body">
+        <h3 class="card-title">Saltamontes</h3>
+        <p class="card-text">Validando Css</p>
+      </div>
+      <button>Comprar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2025/10/14/17/45/cork-9894789_1280.jpg" />
+      <div class="card-body">
+        <h3 class="card-title">Corcho</h3>
+        <p class="card-text">Validamos bordes</p>
+      </div>
+      <button>Comprar</button>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn.pixabay.com/photo/2023/02/07/21/25/violin-7775182_1280.jpg" />
+      <div class="card-body">
+        <h3 class="card-title">Violín</h3>
+        <p class="card-text">Validamos que tengan imágenes</p>
+      </div>
+      <button>Comprar</button>
+    </div>
+  </section>
+
+  <section style="background:#fff; padding:30px;">
+    <h2>Instrucciones de Validación (Cypress)</h2>
+  
+    <h3>1) Validaciones del encabezado</h3>
+    <ul>
+      <li>Validar que el encabezado tenga color de fondo <code>rgb(30, 144, 255)</code>.</li>
+      <li>Validar que el color del texto sea <code>rgb(255, 255, 255)</code>.</li>
+      <li>Validar que el texto esté alineado al centro.</li>
+      <li>Validar que tenga un padding de <code>20px</code>.</li>
+    </ul>
+  
+    <h3>2) Validaciones de tarjetas (cards)</h3>
+    <ul>
+      <li>Confirmar que exista al menos una tarjeta.</li>
+      <li>Por cada tarjeta:
+        <ul>
+          <li>Verificar que la imagen tenga un atributo <code>src</code>.</li>
+          <li>Verificar que el título no esté vacío.</li>
+          <li>Verificar que el texto descriptivo no esté vacío.</li>
+        </ul>
+      </li>
+    </ul>
+  
+    <h3>3) Validaciones de <em>hover</em></h3>
+    <ul>
+      <li>Botón del hero: al pasar el cursor, el color de fondo debe cambiar a
+        <code>rgb(33, 136, 56)</code> (estado <code>:hover</code> de <code>#btn-hero</code>).
+      </li>
+      <li>Nota: en Cypress, el <em>hover</em> se valida disparando el evento con
+        <code>.trigger('mouseover')</code> antes de leer el CSS computado.
+      </li>
+    </ul>
+  </section>
+  
+
+  <footer>
+    <p>Práctica de Calidad de sofwtare</p>
+  </footer>
+</body>
+</html>
